@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.env
+.venv
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Local database & reports (will be mounted as volumes in production)
+attendance.db
+attendance.xlsx
+
+# Jenkins & CI artifacts
+Jenkinsfile
+
+# Docs
+README.md
+*.md

@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  # ─────────────────────────────────────────
+  # Smart Attendance Flask Application
+  # ─────────────────────────────────────────
+  app:
+    image: ${DOCKER_IMAGE:-smart-attendance-app}:${IMAGE_TAG:-latest}
+    container_name: smart-attendance-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=${FLASK_ENV:-production}
+      - SECRET_KEY=${SECRET_KEY:-changeme-use-env-in-prod}
+    volumes:
+      # Persist the SQLite database and generated reports outside the container
+      - attendance_data:/app/attendance.db
+      - attendance_reports:/app/attendance.xlsx
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - attendance_net
+
+volumes:
+  attendance_data:
+    driver: local
+  attendance_reports:
+    driver: local
+
+networks:
+  attendance_net:
+    driver: bridge
